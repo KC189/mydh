@@ -7,7 +7,10 @@ const iconService = 'https://t3.gstatic.cn/faviconV2?client=SOCIAL&type=FAVICON&
 
 // 数据源：src/data/links-source.json
 // 结构: [{ key, name, icon, sites: [[标题, 网址, 描述], ...] }, ...]
-const source = JSON.parse(readFileSync(resolve(root, 'src/data/links-source.json'), 'utf8'));
+// 容错：允许数组/对象末尾多余的逗号（手动编辑 JSON 时不用care尾逗号）
+const source = JSON.parse(
+  readFileSync(resolve(root, 'src/data/links-source.json'), 'utf8').replace(/,(\s*[\]}])/g, '$1'),
+);
 
 const output = source.map(group => ({
   id: group.key,

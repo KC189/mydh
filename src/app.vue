@@ -30,7 +30,6 @@ const allSites = computed(() => categories.value.flatMap(category => category.si
   categoryName: category.name,
 }))));
 const totalTools = computed(() => allSites.value.length);
-const hotSites = computed(() => allSites.value.slice(0, 5));
 const filteredCategories = computed(() => {
   const term = query.value.trim().toLocaleLowerCase();
   if (!term) return categories.value;
@@ -48,7 +47,6 @@ const relatedSites = computed(() => {
   return siblings.filter(item => item.id !== activeSite.value.id).slice(0, 6);
 });
 const hasOverlay = computed(() => Boolean(activeSite.value || favoritesOpen.value || contributeOpen.value || sidebarOpen.value));
-const bulletin = computed(() => `已收录 ${totalTools.value} 个实用网站，支持本地收藏和 Cmd/Ctrl+K 搜索`);
 const footer = computed(() => ({ ...footerConfig, year: new Date().getFullYear() }));
 
 try {
@@ -214,16 +212,10 @@ onBeforeUnmount(() => {
           :engines="engines"
           :total-tools="totalTools"
           :total-categories="categories.length"
-          :hot-sites="hotSites"
           @search="handleSearch"
         />
 
         <div id="directory" class="scroll-mt-24 px-4 py-8 sm:px-6 sm:py-10 lg:pl-0 lg:pr-8 xl:pr-10">
-          <aside class="mb-8 flex items-center gap-3 rounded-2xl border border-blue-100 bg-blue-50/70 px-4 py-3 text-sm dark:border-blue-900/60 dark:bg-blue-950/30">
-            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white text-nav-blue dark:bg-slate-900 dark:text-blue-300"><IconBase name="info" :size="17" /></span>
-            <div class="min-w-0 flex-1 truncate">{{ bulletin }}</div>
-          </aside>
-
           <div v-if="query" class="mb-6 flex items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white px-4 py-3 dark:border-slate-800 dark:bg-slate-900">
             <p class="text-sm text-slate-600 dark:text-slate-300">找到 <strong class="text-nav-blue">{{ resultCount }}</strong> 个与“{{ query }}”相关的工具</p>
             <button type="button" class="shrink-0 text-xs font-medium text-slate-500 hover:text-nav-blue" @click="clearSearch">清除搜索</button>

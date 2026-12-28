@@ -26,9 +26,8 @@ defineEmits(['toggle-theme', 'toggle-sidebar', 'search', 'favorites', 'contribut
       </button>
 
       <a :href="props.site.homeUrl" class="flex min-w-0 items-center gap-3" aria-label="返回首页">
-        <img :src="props.site.logoMark" alt="" class="h-10 w-10 shrink-0 rounded-[14px]">
         <span class="min-w-0">
-          <span class="block truncate text-[17px] font-bold tracking-tight"><span class="sm:hidden">NavHub</span><span class="hidden sm:inline">{{ props.site.name }}</span></span>
+          <span class="block truncate text-[17px] font-bold tracking-tight">{{ props.site.name }}</span>
           <span class="hidden text-[11px] text-slate-500 sm:block dark:text-slate-400">{{ props.site.tagline || 'AI 工具导航' }}</span>
         </span>
       </a>

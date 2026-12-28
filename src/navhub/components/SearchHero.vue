@@ -7,7 +7,6 @@ const props = defineProps({
   engines: { type: Array, default: () => [] },
   totalTools: { type: Number, default: 0 },
   totalCategories: { type: Number, default: 0 },
-  hotSites: { type: Array, default: () => [] },
   modelValue: { type: String, default: '' },
 });
 
@@ -21,13 +20,6 @@ const query = computed({
 
 const submit = () => {
   emit('search', { query: query.value.trim(), engine: selectedEngine.value });
-};
-
-const searchHotSite = (site) => {
-  const local = props.engines.find(engine => engine.id === 'local');
-  if (local) selectedId.value = local.id;
-  query.value = site.title;
-  emit('search', { query: site.title, engine: local || selectedEngine.value });
 };
 </script>
 
@@ -75,17 +67,6 @@ const searchHotSite = (site) => {
           <span class="hidden sm:inline">搜索</span>
         </button>
       </form>
-
-      <div v-if="props.hotSites.length" class="mt-5 flex flex-wrap items-center justify-center gap-2 text-xs">
-        <span class="mr-1 text-slate-400">常用：</span>
-        <button
-          v-for="site in props.hotSites"
-          :key="site.id || site.title"
-          type="button"
-          class="rounded-full border border-slate-200 bg-white/70 px-3 py-1.5 text-slate-600 transition-colors hover:border-nav-blue hover:text-nav-blue dark:border-slate-700 dark:bg-slate-900/60 dark:text-slate-300"
-          @click="searchHotSite(site)"
-        >{{ site.title }}</button>
-      </div>
 
       <div class="mt-7 flex items-center justify-center gap-8 text-left">
         <div>

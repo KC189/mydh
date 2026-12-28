@@ -144,7 +144,19 @@
       ["VisualLearning Skill（GitHub）", "https://github.com/andrewalumkal/VisualLearning.Skill", "可装进 AI Agent 的可视化教学技能，把抽象知识点做成动画、交互网页与可操作模型，如人体血液循环、太阳系运行、机械齿轮、火箭结构（MIT）"],
       ["Math-To-Manim（GitHub）", "https://github.com/HarleyCoops/Math-To-Manim", "借助 AI 搭配 Manim、Blender，把数学与物理概念做成动态动画，覆盖几何、函数变化、空间结构与物理运动（MIT，约 3461★）"],
       ["StoryCraft（GitHub）", "https://github.com/cn-vhql/StoryCraft", "面向 3-5 岁孩子的 AI 绘本生成项目，输入主题即可生成完整故事与配套插画，支持中英双语、多种画风，可导出 PDF（MIT）"],
-      ["OpenLingo（GitHub）", "https://github.com/pretzelai/openlingo", "支持 15 种以上语言的开源学习平台，带 AI 对话陪练、听说训练、单词卡片、间隔重复复习、个性化课程生成与练习反馈（MIT）"]
+      ["OpenLingo（GitHub）", "https://github.com/pretzelai/openlingo", "支持 15 种以上语言的开源学习平台，带 AI 对话陪练、听说训练、单词卡片、间隔重复复习、个性化课程生成与练习反馈（MIT）"],
+      ["mcp-for-blender（GitHub）", "https://github.com/ahujasid/mcp-for-blender", "Blender 的 MCP 插件：让任意 LLM 直接用自然语言控制 3D 建模、场景编辑与渲染（对应「3D 建模」，GPL-3.0，约 4.2 万★）"],
+      ["OpenUSD（GitHub）", "https://github.com/PixarAnimationStudios/OpenUSD", "皮克斯开源的通用场景描述框架（Universal Scene Description），3D 场景资产与分层协作的行业标准（对应「场景文件」，约 7829★）"],
+      ["Infinigen（GitHub）", "https://github.com/princeton-vl/infinigen", "普林斯顿大学开源的程序化 3D 世界生成器，全自动生成照片级真实场景，可做无限布景（对应「布景搭建」，BSD-3-Clause，约 7814★）"],
+      ["BlenderGIS（GitHub）", "https://github.com/domlysz/BlenderGIS", "Blender 插件：把 DEM 高程、Shapefile、卫星影像等 GIS 地理数据导入 Blender，搭建真实地形外景（对应「外景地」，GPL-3.0，约 1 万★）"],
+      ["MoGe（GitHub）", "https://github.com/microsoft/MoGe", "微软 CVPR'25 Oral 单目几何估计模型，从单张图片恢复深度、点云与相机参数，辅助推算机位角度（对应「机位角度」，约 3324★）"],
+      ["Camera Shakify（GitHub）", "https://github.com/EatTheFuture/camera_shakify", "Blender 插件：一键给摄像机加上真实拍摄的晃动/手持抖动，镜头动态更自然（对应「镜头晃动」，晃动数据 CC0，约 1365★）"],
+      ["Gaffer（GitHub）", "https://github.com/gregzaal/Gaffer", "Blender 灯光管理插件，集中管理灯光、HDRI 与氛围设置，加快布光流程（对应「灯光」，约 479★）"],
+      ["SAM 3D Objects（GitHub）", "https://github.com/facebookresearch/sam-3d-objects", "Meta 开源的 3D 物体生成模型，可从单张图片生成 3D 模型，快速补齐道具（对应「道具」，约 7982★）"],
+      ["MPFB2（GitHub）", "https://github.com/makehumancommunity/mpfb2", "MakeHuman 的 Blender 插件（MPFB2）：免费开源的人体生成器，可调体型面容、加服装绑骨骼，充当数字演员（对应「演员」，约 1017★）"],
+      ["FreeMoCap（GitHub）", "https://github.com/freemocap/freemocap", "免费开源动作捕捉：用普通摄像头或手机就能把真人动作捕捉成带骨骼的三维数据，可导入 Blender（对应「特技」，AGPL-3.0，约 1.1 万★）"],
+      ["MMAudio（GitHub）", "https://github.com/hkchengrex/MMAudio", "CVPR 2025 的视频转音频模型，可为无声视频合成匹配的音效、环境声与拟音（对应「声音」，MIT，约 2513★）"],
+      ["HyperFrames（GitHub）", "https://github.com/heygen-com/hyperframes", "HeyGen 开源的 AI 视频编辑器：用 Claude Code、Codex 或 Studio 写 HTML 剪辑/重制视频，直接渲染成 MP4（对应「剪辑」，Apache-2.0，约 11.6 万★）"]
     ]
   },
   {

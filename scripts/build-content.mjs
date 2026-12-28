@@ -1,69 +1,31 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { parse } from 'yaml';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const files = ['luomor', 'util', 'fe', 'design', 'learn', 'funny'];
 const iconService = 'https://t3.gstatic.cn/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&size=256&url=';
-const iconMap = {
-  'fa-lightbulb-o': 'sparkles',
-  'fa-wrench': 'briefcase',
-  'fa-html5': 'code',
-  'fa-paint-brush': 'image',
-  'fa-book': 'folder',
-  'fa-gamepad': 'video',
-};
 
-const imageFor = (site) => {
-  if (site.logo?.startsWith('http')) return site.logo;
-  if (site.logo) return `/assets/logos/${site.logo}`;
-  return `${iconService}${encodeURIComponent(site.url)}`;
-};
+// 数据源：src/data/links-source.json
+// 结构: [{ key, name, icon, sites: [[标题, 网址, 描述], ...] }, ...]
+const source = JSON.parse(readFileSync(resolve(root, 'src/data/links-source.json'), 'utf8'));
 
-const groups = [];
-for (const file of files) {
-  const source = parse(readFileSync(resolve(root, `src/config/websites/${file}.yml`), 'utf8'));
-  const subMenus = source.subMenu?.length ? source.subMenu : [{ title: source.title, links: source.links || [] }];
-  subMenus.forEach((subMenu, index) => {
-    const key = `${file}-${index}`;
-    groups.push({
-      id: key,
-      key,
-      name: subMenus.length === 1 ? source.title : `${source.title} / ${subMenu.title}`,
-      slug: key,
-      url: '',
-      iconName: iconMap[source.icon] || 'folder',
-      sites: (subMenu.links || []).map((site, siteIndex) => ({
-        id: `${key}-${siteIndex}`,
-        title: site.title,
-        url: site.url,
-        description: site.description || '',
-        image: imageFor(site),
-        permalink: `#site-${key}-${siteIndex}`,
-      })),
-    });
-  });
-}
-
-const aiTools = JSON.parse(readFileSync(resolve(root, 'src/data/ai-tools.json'), 'utf8'));
-const aiGroups = aiTools.map(group => ({
-  id: group.slug,
-  key: group.slug,
+const output = source.map(group => ({
+  id: group.key,
+  key: group.key,
   name: group.name,
-  slug: group.slug,
+  slug: group.key,
   url: '',
-  sites: group.sites.map((site, index) => ({
-    id: `${group.slug}-${index}`,
-    title: site.title,
-    url: site.url,
-    description: site.description,
-    image: `${iconService}${encodeURIComponent(site.url)}`,
-    permalink: `#site-${group.slug}-${index}`,
+  iconName: group.icon || 'folder',
+  sites: (group.sites || []).map((site, index) => ({
+    id: `${group.key}-${index}`,
+    title: site[0],
+    url: site[1],
+    description: site[2] || '',
+    image: `${iconService}${encodeURIComponent(site[1])}`,
+    permalink: `#site-${group.key}-${index}`,
   })),
-}));
+})).filter(group => group.sites.length);
 
-const output = [...aiGroups, ...groups].filter(group => group.sites.length);
 writeFileSync(
   resolve(root, 'src/data/sites.json'),
   `${JSON.stringify(output, null, 2)}\n`,

@@ -1,11 +1,11 @@
 export const site = {
-  name: '烙馍网导航',
-  tagline: '实用网址导航',
-  description: '收录 AI、开发、设计和效率工具，让常用网站触手可及。',
-  homeUrl: '/',
+  name: '我的网址导航',
+  tagline: '个人网址收藏',
+  description: '个人网址收藏夹，收录网盘、古籍、自媒体、AI 等常用网站。',
+  homeUrl: '/mydh/',
   logoMark: '/assets/brand/logo-mark.svg',
-  githubUrl: 'https://github.com/zhangchunsheng',
-  contributeUrl: '#contribute',
+  githubUrl: 'https://github.com/KC189/mydh',
+  contributeUrl: '',
 };
 
 export const engines = [
@@ -23,8 +23,8 @@ export const options = {
 
 export const footer = {
   year: new Date().getFullYear(),
-  icp: '京ICP备16044936号-1',
-  icpUrl: 'https://beian.miit.gov.cn/',
+  icp: '',
+  icpUrl: '',
   police: '',
   policeUrl: '',
 };

@@ -37,10 +37,23 @@ const initial = computed(() => (props.site.title || '?').trim().slice(0, 1).toUp
         <span v-else>{{ initial }}</span>
       </div>
       <div class="min-w-0 flex-1">
-        <h3 class="truncate pr-3 text-sm font-semibold leading-6 text-slate-800 transition-colors group-hover:text-nav-blue dark:text-slate-100">{{ props.site.title }}</h3>
+        <h3 class="truncate pr-7 text-sm font-semibold leading-6 text-slate-800 transition-colors group-hover:text-nav-blue dark:text-slate-100">{{ props.site.title }}</h3>
         <p class="mt-1 line-clamp-2 text-xs leading-5 text-slate-500 dark:text-slate-400">{{ props.site.description || '查看工具详情' }}</p>
+        <div class="mt-1.5 flex justify-end">
+          <a
+            :href="props.site.url"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1 rounded-lg bg-nav-soft px-2 py-1 text-[11px] font-semibold leading-none text-nav-blue transition-colors hover:bg-nav-blue hover:text-white dark:bg-blue-950/60 dark:text-blue-300 dark:hover:bg-blue-500 dark:hover:text-white"
+            :aria-label="`直达 ${props.site.title}`"
+            :title="`直达 ${props.site.url}`"
+            @click.stop
+          >
+            <IconBase name="external" :size="11" />
+            <span>直达</span>
+          </a>
+        </div>
       </div>
-      <IconBase name="arrowRight" :size="14" class="absolute bottom-3 right-3 text-slate-300 opacity-0 transition-opacity group-hover:opacity-100 dark:text-slate-600" />
     </a>
     <button
       v-if="props.favoriteable"

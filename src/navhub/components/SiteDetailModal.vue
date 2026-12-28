@@ -1,7 +1,8 @@
 <script setup>
-import { nextTick, ref, watch } from 'vue';
+import { computed, nextTick, ref, watch } from 'vue';
 import IconBase from './IconBase.vue';
 import SiteCard from './SiteCard.vue';
+import { avatarGradient, avatarInitial } from '../avatar.js';
 
 const props = defineProps({
   site: { type: Object, default: null },
@@ -12,6 +13,7 @@ const props = defineProps({
 const emit = defineEmits(['close', 'favorite', 'open-related']);
 const showQr = ref(false);
 const imageFailed = ref(false);
+const avatarStyle = computed(() => ({ backgroundImage: avatarGradient(props.site?.title) }));
 const closeButton = ref(null);
 const onImageError = () => {
   window.setTimeout(() => { imageFailed.value = true; }, 0);
@@ -34,9 +36,13 @@ watch(() => props.site?.id, async () => {
         </button>
         <div class="relative mx-auto my-4 max-w-5xl rounded-2xl border border-slate-200 bg-white p-5 shadow-2xl sm:my-8 sm:p-8 dark:border-slate-700 dark:bg-slate-900">
           <div class="sm:flex sm:items-start sm:gap-7">
-            <div class="flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-[24px] border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-800">
+            <div
+              class="flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-[24px]"
+              :class="props.site.image && !imageFailed ? 'border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-white' : 'text-4xl font-bold text-white shadow-sm'"
+              :style="props.site.image && !imageFailed ? null : avatarStyle"
+            >
               <img v-if="props.site.image && !imageFailed" :src="props.site.image" :alt="`${props.site.title} 图标`" class="h-full w-full object-contain" @error="onImageError">
-              <span v-else class="text-3xl font-bold text-slate-400">{{ props.site.title.slice(0, 1) }}</span>
+              <span v-else>{{ avatarInitial(props.site.title) }}</span>
             </div>
             <div class="mt-5 min-w-0 flex-1 sm:mt-0">
               <span v-if="props.categoryName" class="inline-flex rounded-lg bg-nav-soft px-2.5 py-1 text-xs font-medium text-nav-blue dark:bg-blue-950/60 dark:text-blue-300">{{ props.categoryName }}</span>

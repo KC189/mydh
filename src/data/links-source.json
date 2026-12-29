@@ -59,7 +59,8 @@
     "sites": [
       ["OpenNana", "https://opennana.com/awesome-prompt-gallery", "AI 提示词图库，收录 GPT Image 2、Nano Banana 2/Pro、Seedance 2.0 等图片与视频提示词案例，可浏览、搜索找灵感"],
       ["Aura Studio", "https://tts.aurastd.com/", "AI 语音合成（TTS）平台，提供多种音色与声音克隆能力，可将文本转为语音，并支持 API 接口调用"],
-      ["Fini.Yang 设计志 · 创意五法图像志", "https://finiyang.com/design/image/?poster=C04", "设计灵感图志：同一段提示词生成的「创意五法」海报（移花接木、尺度反差、反常视角、身份错位、遮挡与留白），可看大图、选图对照作者答案，5 张海报可拆解查看，点开可在 OP Studio Web 打开可编辑原稿"]
+      ["Fini.Yang 设计志 · 创意五法图像志", "https://finiyang.com/design/image/?poster=C04", "设计灵感图志：同一段提示词生成的「创意五法」海报（移花接木、尺度反差、反常视角、身份错位、遮挡与留白），可看大图、选图对照作者答案，5 张海报可拆解查看，点开可在 OP Studio Web 打开可编辑原稿"],
+      ["Stringers 设计 Skill 库", "https://stringers.io/skills/", "开源设计 Skill 实测画廊：1100+ 个 GitHub 设计 Skill 逐一实测，864 组「没装 vs 装了」同题前后对比 + 实时动效预览，挑中可一键发给 Claude Code / Cursor / Codex 直接用", "把 GitHub 上 905 个开源设计 Skill 逐一实测后做的免费画廊（页面现已扩到 1110 个）：864 组「左没装 vs 右装了」同题前后对比，一眼看出装了到底有没有用，首页为实时动效预览。\n挑中某个 Skill 可一键发给 Claude Code / Cursor / Codex 直接用，不用盲装、逐个试错。\n实测示例：Stringers（301 套 iOS 界面风格库）、Scroll World（滚轮推进的微缩世界）、Lemo Opuscar（99 种电影风格的代码短片工具箱）、PixelFX（244 种像素特效）、threejs-skills、liquid-glass、papercraft、Huashu Motion、Remotion 官方 skills 等。\n配套的 GitHub 每日实测榜单：https://github.com/komako-workshop/awesome-tested-design-skills"]
     ]
   },
   {

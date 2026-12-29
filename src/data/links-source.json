@@ -433,5 +433,13 @@
       ["目录1012·历史学人的电子目录", "https://mulu.1012.wiki/", ""],
       ["臺灣華文電子書庫", "https://taiwanebook.ncl.edu.tw/zh-tw", ""]
     ]
+  },
+  {
+    "key": "b14",
+    "name": "书画拍卖 可下载",
+    "icon": "image",
+    "sites": [
+      ["佳士得 · 拍卖日历", "https://www.christies.com.cn/zh-cn/calendar/2027/01", "佳士得官网拍卖日历，可按月查看全球各门类现场拍卖、网上拍卖与预展日程；书画等拍品图录可在线浏览并下载高清图"]
+    ]
   }
 ]

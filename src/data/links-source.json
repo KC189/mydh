@@ -58,7 +58,8 @@
     "icon": "sparkles",
     "sites": [
       ["OpenNana", "https://opennana.com/awesome-prompt-gallery", "AI 提示词图库，收录 GPT Image 2、Nano Banana 2/Pro、Seedance 2.0 等图片与视频提示词案例，可浏览、搜索找灵感"],
-      ["Aura Studio", "https://tts.aurastd.com/", "AI 语音合成（TTS）平台，提供多种音色与声音克隆能力，可将文本转为语音，并支持 API 接口调用"]
+      ["Aura Studio", "https://tts.aurastd.com/", "AI 语音合成（TTS）平台，提供多种音色与声音克隆能力，可将文本转为语音，并支持 API 接口调用"],
+      ["Fini.Yang 设计志 · 创意五法图像志", "https://finiyang.com/design/image/?poster=C04", "设计灵感图志：同一段提示词生成的「创意五法」海报（移花接木、尺度反差、反常视角、身份错位、遮挡与留白），可看大图、选图对照作者答案，5 张海报可拆解查看，点开可在 OP Studio Web 打开可编辑原稿"]
     ]
   },
   {

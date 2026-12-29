@@ -55,6 +55,7 @@ const output = source.map(group => ({
     title: site[0],
     url: site[1],
     description: site[2] || '',
+    detail: site[3] || '',
     image: iconAvailable.get(site[1]) === false ? '' : `${iconService}${encodeURIComponent(site[1])}`,
     permalink: `#site-${group.key}-${index}`,
   })),

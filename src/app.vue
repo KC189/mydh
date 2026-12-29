@@ -41,11 +41,6 @@ const filteredCategories = computed(() => {
 const resultCount = computed(() => filteredCategories.value.reduce((total, category) => total + category.sites.length, 0));
 const favoriteSites = computed(() => allSites.value.filter(site => favoriteIds.value.includes(site.id)));
 const activeCategoryInfo = computed(() => categories.value.find(category => category.key === activeSite.value?.categoryKey));
-const relatedSites = computed(() => {
-  if (!activeSite.value) return [];
-  const siblings = activeCategoryInfo.value?.sites || allSites.value;
-  return siblings.filter(item => item.id !== activeSite.value.id).slice(0, 6);
-});
 const hasOverlay = computed(() => Boolean(activeSite.value || favoritesOpen.value || contributeOpen.value || sidebarOpen.value));
 const footer = computed(() => ({ ...footerConfig, year: new Date().getFullYear() }));
 
@@ -249,11 +244,9 @@ onBeforeUnmount(() => {
     <SiteDetailModal
       :site="activeSite"
       :category-name="activeCategoryInfo?.name || activeSite?.categoryName"
-      :related="relatedSites"
       :favorite="activeSite ? favoriteIds.includes(activeSite.id) : false"
       @close="closeSite"
       @favorite="toggleFavorite"
-      @open-related="openSite"
     />
     <ContributeModal :open="contributeOpen" @close="closeContribute" />
 

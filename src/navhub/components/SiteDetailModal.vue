@@ -1,16 +1,15 @@
 <script setup>
 import { computed, nextTick, ref, watch } from 'vue';
 import IconBase from './IconBase.vue';
-import SiteCard from './SiteCard.vue';
 import { avatarGradient, avatarInitial } from '../avatar.js';
 
 const props = defineProps({
   site: { type: Object, default: null },
   categoryName: { type: String, default: '' },
-  related: { type: Array, default: () => [] },
   favorite: { type: Boolean, default: false },
 });
-const emit = defineEmits(['close', 'favorite', 'open-related']);
+const emit = defineEmits(['close', 'favorite']);
+const detailLines = computed(() => String(props.site?.detail || '').split('\n').map(line => line.trim()).filter(Boolean));
 const showQr = ref(false);
 const imageFailed = ref(false);
 const avatarStyle = computed(() => ({ backgroundImage: avatarGradient(props.site?.title) }));
@@ -62,10 +61,10 @@ watch(() => props.site?.id, async () => {
             </div>
           </div>
 
-          <section v-if="props.related.length" class="mt-8 border-t border-slate-200 pt-7 dark:border-slate-800" aria-labelledby="modal-related-title">
-            <h2 id="modal-related-title" class="mb-4 flex items-center gap-2 text-lg font-bold"><IconBase name="compass" :size="19" class="text-nav-blue" />相关导航</h2>
-            <div class="grid grid-cols-2 gap-3 md:grid-cols-3">
-              <SiteCard v-for="item in props.related" :key="item.id" :site="item" :favoriteable="false" @open="emit('open-related', $event)" />
+          <section v-if="detailLines.length" class="mt-8 border-t border-slate-200 pt-7 dark:border-slate-800" aria-labelledby="modal-detail-title">
+            <h2 id="modal-detail-title" class="mb-4 flex items-center gap-2 text-lg font-bold"><IconBase name="info" :size="19" class="text-nav-blue" />详细介绍</h2>
+            <div class="space-y-3 text-sm leading-7 text-slate-600 sm:text-[15px] dark:text-slate-300">
+              <p v-for="(line, index) in detailLines" :key="index">{{ line }}</p>
             </div>
           </section>
         </div>

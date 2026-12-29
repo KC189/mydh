@@ -157,7 +157,8 @@
       ["MPFB2（GitHub）", "https://github.com/makehumancommunity/mpfb2", "MakeHuman 的 Blender 插件（MPFB2）：免费开源的人体生成器，可调体型面容、加服装绑骨骼，充当数字演员（对应「演员」，约 1017★）"],
       ["FreeMoCap（GitHub）", "https://github.com/freemocap/freemocap", "免费开源动作捕捉：用普通摄像头或手机就能把真人动作捕捉成带骨骼的三维数据，可导入 Blender（对应「特技」，AGPL-3.0，约 1.1 万★）"],
       ["MMAudio（GitHub）", "https://github.com/hkchengrex/MMAudio", "CVPR 2025 的视频转音频模型，可为无声视频合成匹配的音效、环境声与拟音（对应「声音」，MIT，约 2513★）"],
-      ["HyperFrames（GitHub）", "https://github.com/heygen-com/hyperframes", "HeyGen 开源的 AI 视频编辑器：用 Claude Code、Codex 或 Studio 写 HTML 剪辑/重制视频，直接渲染成 MP4（对应「剪辑」，Apache-2.0，约 11.6 万★）"]
+      ["HyperFrames（GitHub）", "https://github.com/heygen-com/hyperframes", "HeyGen 开源的 AI 视频编辑器：用 Claude Code、Codex 或 Studio 写 HTML 剪辑/重制视频，直接渲染成 MP4（对应「剪辑」，Apache-2.0，约 11.6 万★）"],
+      ["xiaohongshu-skills（GitHub）", "https://github.com/vivy-yi/xiaohongshu-skills", "小红书运营 SKILL 知识库：139 个技能文档，覆盖内容创作、账号运营、互动运营、数据分析、电商转化、平台规则、工具生态、营销推广、增长策略 9 大类，可作为 Claude Code 插件安装使用（约 717★）"]
     ]
   },
   {
